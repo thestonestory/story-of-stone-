@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone Story — Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --brand:#C5A572;
+  --bg:linear-gradient(135deg,#021b1f,#062e33,#000);
+  --accent:#d6c39b;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  background:var(--bg);
+  color:#fff;
+  perspective:1200px;
+}
+
+/* HEADER */
+header{
+  background:rgba(0,0,0,0.7);
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(197,165,114,.3);
+}
+
+header a{
+  color:var(--brand);
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+  transition:.3s;
+}
+
+header a:hover{
+  transform:rotateY(10deg) scale(1.1);
+  text-shadow:0 0 10px rgba(197,165,114,.8);
+}
+
+/* MAIN CARD */
+.container{
+  max-width:600px;
+  margin:100px auto;
+  background:rgba(0,0,0,.65);
+  padding:50px 40px;
+  border-radius:22px;
+  border:1px solid rgba(197,165,114,.4);
+  box-shadow:0 25px 60px rgba(197,165,114,.35);
+  text-align:center;
+  animation:fadeUp 1.2s ease-out;
+  transform-style:preserve-3d;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px) scale(.95);}
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+.container:hover{
+  transform:rotateY(6deg);
+}
+
+/* TITLE */
+h1{
+  color:var(--brand);
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+
+.subtitle{
+  color:rgba(255,255,255,.75);
+  margin-bottom:40px;
+  font-size:16px;
+}
+
+/* INFO BOXES */
+.info-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  background:linear-gradient(135deg,#c5a572,#9e814d);
+  color:#000;
+  padding:18px 25px;
+  border-radius:30px;
+  margin:20px 0;
+  font-family:"Roboto", sans-serif;
+  font-size:18px;
+  font-weight:500;
+  transition:.4s;
+  cursor:pointer;
+}
+
+.info-box:hover{
+  transform:scale(1.1) rotateY(12deg);
+  box-shadow:0 15px 35px rgba(197,165,114,.6);
+}
+
+/* LINKS */
+.info-box a{
+  color:#000;
+  text-decoration:none;
+}
+
+/* ICON */
+.icon{
+  font-size:26px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="story.html">💎 STONE STORY</a>
+  <nav>
+    <a href="story.html">🏠 Home</a>
+    <a href="products.html">💍 Products</a>
+    <a href="about.html">ℹ️ About</a>
+    <a href="contact.html">📞 Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Contact Stone Story</h1>
+  <div class="subtitle">We’d love to connect with you</div>
+
+  <!-- Phone -->
+  <div class="info-box">
+    <span class="icon">📞</span>
+    <a href="tel:8619757216">8619757216</a>
+  </div>
+
+  <!-- Instagram -->
+  <div class="info-box">
+    <span class="icon">📸</span>
+    <a href="https://www.instagram.com/the_stone.story?igsh=MTh2aTFkY2I2dTFi" target="_blank">
+      @the_stone.story
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone Story — Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  background: linear-gradient(135deg,#021b1f,#062e33,#000);
+  color:#fff;
+}
+
+header{
+  background:rgba(0,0,0,0.7);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header a{
+  color:#C5A572;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+header a:hover{ color:#e0cfa1; }
+
+.container{
+  max-width:600px;
+  margin:60px auto;
+  background:rgba(0,0,0,0.6);
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 0 30px rgba(197,165,114,0.3);
+}
+
+h1{
+  text-align:center;
+  color:#C5A572;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  font-family:"Roboto", sans-serif;
+}
+
+input, textarea{
+  padding:12px 15px;
+  border-radius:8px;
+  border:1px solid rgba(197,165,114,0.5);
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  outline:none;
+}
+
+textarea{ resize:none; height:120px; }
+
+button{
+  padding:12px;
+  background:#C5A572;
+  border:none;
+  border-radius:25px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#e0cfa1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="story.html">💎 STONE STORY</a>
+  <nav>
+    <a href="story.html">🏠 Home</a>
+    <a href="products.html">💍 Products</a>
+    <a href="about.html">ℹ️ About</a>
+    <a href="contact.html">📞 Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Contact Us</h1>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+</body>
+</html>

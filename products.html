@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stone Story — Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* Shared CSS from home page, with additions for products */
+:root {
+  --bg: linear-gradient(135deg, #021b1f 0%, #062e33 30%, #0a3a43 60%, #000000 100%);
+  --brand: #C5A572;
+  --text: #ffffff;
+  --accent: #d6c39b;
+  --max-width: 1080px;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0;
+  font-family: "Playfair Display", serif;
+  background: var(--bg);
+  color: var(--accent);
+  overflow-x: hidden;
+  position: relative;
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+.top-decor {
+  position: absolute; 
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  animation: fadeIn 1s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width:768px){ .top-decor { font-size: 22px; top:8px; right:10px; } }
+header {
+  position: sticky;
+  top:0; left:0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(197,165,114,0.3);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.6);
+  z-index: 10;
+  animation: slideDown 0.8s ease-out;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+header .logo-text { 
+  font-size: 26px; 
+  font-weight: 700; 
+  color: var(--brand); 
+  text-decoration: none; 
+  letter-spacing: 1px; 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+header .logo-text:hover { 
+  transform: rotateY(10deg) scale(1.05); 
+  text-shadow: 0 0 15px rgba(197,165,114,0.8); 
+}
+header nav a { 
+  margin-left: 20px; 
+  text-decoration: none; 
+  color: var(--accent); 
+  font-weight: 500; 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+header nav a:hover { 
+  color: var(--brand); 
+  text-shadow: 0 0 8px rgba(197,165,114,0.8); 
+  transform: rotateY(5deg) scale(1.1); 
+}
+.cart-icon { 
+  font-size: 28px; 
+  margin-left: 15px; 
+  vertical-align: middle; 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+.cart-icon a { 
+  text-decoration:none; 
+  color: var(--accent); 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+.cart-icon a:hover { 
+  transform: rotateY(10deg) scale(1.2); 
+  color: var(--brand); 
+}
+.search-container { 
+  display: flex; 
+  justify-content: center; 
+  width: 100%; 
+  padding: 25px 0; 
+  animation: fadeInUp 1s ease-out 0.5s both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.search-input { 
+  width: 100%; 
+  padding: 14px 20px; 
+  border: 1px solid rgba(197,165,114,0.5); 
+  border-radius: 30px; 
+  font-size: 16px; 
+  outline: none; 
+  background: rgba(255,255,255,0.1); 
+  color: var(--text); 
+  backdrop-filter: blur(10px); 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+.search-input::placeholder { color: rgba(255,255,255,0.6); }
+.search-input:focus { 
+  box-shadow: 0 0 20px rgba(197,165,114,0.4); 
+  border-color: var(--brand); 
+  transform: scale(1.02); 
+}
+#suggestions { 
+  position: absolute; 
+  top: 100%; 
+  left: 0; 
+  right: 0; 
+  background: rgba(0,0,0,0.85); 
+  color: #fff; 
+  list-style: none; 
+  padding: 0; 
+  margin: 0; 
+  border-radius: 8px; 
+  display: none; 
+  z-index: 1000; 
+  max-height: 200px; 
+  overflow-y: auto; 
+  transition: all 0.3s ease;
+}
+#suggestions li { 
+  padding: 10px 15px; 
+  cursor: pointer; 
+  transition: background 0.2s ease; 
+}
+#suggestions li:hover { 
+  background: rgba(197,165,114,0.2); 
+  transform: translateX(5px); 
+}
+main { 
+  max-width: var(--max-width); 
+  margin: 0 auto; 
+  padding: 20px; 
+  animation: fadeInScale 1.2s ease-out 0.8s both;
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.products-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 20px; 
+}
+.product-item { 
+  background: rgba(0,0,0,0.6); 
+  padding: 20px; 
+  border-radius: 12px; 
+  text-align: center; 
+  box-shadow: 0 5px 15px rgba(197,165,114,0.3); 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+.product-item:hover { 
+  transform: rotateY(10deg) scale(1.05); 
+  box-shadow: 0 10px 30px rgba(197,165,114,0.5); 
+}
+.product-item img { 
+  width: 100%; 
+  height: 150px; 
+  object-fit: cover; 
+  border-radius: 8px; 
+  margin-bottom: 10px; 
+}
+.product-item h3 { 
+  color: var(--brand); 
+  margin: 10px 0; 
+}
+.product-item p { 
+  font-size: 14px; 
+  margin-bottom: 10px; 
+}
+.product-item .price { 
+  font-weight: bold; 
+  color: var(--accent); 
+}
+footer { 
+  width:100%; 
+  max-width:1080px; 
+  margin:40px auto 20px; 
+  background: rgba(0,0,0,0.7); 
+  color:#fff; 
+  display:flex; 
+  justify-content:space-between; 
+  flex-wrap:wrap; 
+  padding:30px 20px; 
+  border-radius:12px; 
+  border:1px solid rgba(197,165,114,0.4); 
+  box-shadow: 0 0 20px rgba(197,165,114,0.2); 
+  animation: fadeInUp 1s ease-out 1s both;
+}
+footer div { margin:10px; }
+footer a { 
+  color:#C5A572; 
+  text-decoration:none; 
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+footer a:hover { 
+  color:#d8bf8b; 
+  transform: rotateY(5deg) scale(1.05); 
+}
+@media (max-width:768px){
+  header { flex-direction: column; align-items:flex-start; }
+  footer { flex-direction:column; align-items:flex-start; }
+  .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-decor">💎👑📿</div>
+
+<header>
+  <a href="story.html" class="logo-text">💎 STONE STORY</a>
+  <nav>
+    <a href="story.html">🏠 Home</a>
+    <a href="products.html">💍 Products</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">📞 Contact</a>
+    <span class="cart-icon"><a href="cart.html">🛒 Cart</a></span>
+    <a href="story.html">🏠 Home</a>
+
+  </nav>
+</header>
+
+<div class="search-container">
+  <form id="searchForm" style="width:100%; max-width:600px; margin:auto; position:relative;">
+    <input type="text" id="searchQuery" class="search-input" placeholder="Search for gemstones, rings, or products..." autocomplete="off">
+    <ul id="suggestions"></ul>
+  </form>
+</div>
+
+<main>
+  <h1 style="text-align: center; color: var(--brand);">Our Gemstone Products</h1>
+  <div class="products-grid">
+    <div class="product-item">
+      <img src="2.jpeg" alt="GARNET">
+      <h3>Natural Garnet Pear Shape Cabochon Gemstones – Loose Stone for Jewelry Making</h3>
+      <h4>Natural Garnet Pear Cabochon Gemstones | Loose Garnet Stones for Jewelry</h4>
+      <p>.Buy natural garnet pear shape cabochon gemstones in deep red color. Perfect for rings, pendants, earrings & handmade jewelry. High-quality loose garnet stones</p>
+      <p class="price">$1.5</p>
+    </div>
+    <div class="product-item">
+      <img src="3.jpeg" alt="AMETHYST OPEX ">
+      <h3>AMETHYST OPEX Natural Pink AMETHYST Rough Crystal – Raw Uncut AMETHYST Stone</h3>
+      <H4>Natural Pink Tourmaline Rough Stone | Raw Tourmaline Crystal for Jewelry & Healing</H4>
+      <p>Buy natural pink tourmaline rough crystal stones in raw uncut form. Perfect for jewelry making, crystal healing, collection, and lapidary work. Authentic gemstone. .</p>
+      <p class="price">$0.50</p>
+    </div>
+    <!-- Add more products as needed -->
+  </div>
+</main>
+
+<footer>
+  <div>
+    <h4>Contact Us</h4>
+    <p>Email: thestonestory@gmail.com</p>
+    <p>Phone: +91 9549671544</p>
+  </div>
+  <div>
+    <h4>About Us</h4>
+    <p>Stone Story is your premium destination for exquisite gemstones and jewelry.</p>
+  </div>
+</footer>
+
+<script>
+// Same search script as home page
+document.addEventListener('DOMContentLoaded', function() {
+  const products = [
+    "Diamond Ring",
+    "Gold Necklace",
+    "Emerald Bracelet",
+    "Sapphire Earrings",
+    "Birthstone Rings",
+    "Pendant",
+    "Bangles",
+    "Gemstone Sets"
+  ];
+
+  const searchInput = document.getElementById('searchQuery');
+  const suggestions = document.getElementById('suggestions');
+
+  function redirectToProduct(query) {
+    if(query) {
+      window.location.href = `products.html?q=${encodeURIComponent(query)}`;
+    }
+  }
+
+  searchInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase().trim();
+    suggestions.innerHTML = '';
+    if(!query) {
+      suggestions.style.display = 'none';
+      return;
+    }
+
+    const matches = products.filter(p => p.toLowerCase().includes(query));
+    if(matches.length) {
+      matches.forEach(match => {
+        const li = document.createElement('li');
+        li.textContent = match;
+        li.addEventListener('click', () => {
+          searchInput.value = match;
+          suggestions.style.display = 'none';
+          redirectToProduct(match);
+        });
+        suggestions.appendChild(li);
+      });
+      suggestions.style.display = 'block';
+    } else {
+      suggestions.style.display = 'none';
+    }
+  });
+
+  searchInput.addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') {
+      e.preventDefault();
+      const firstMatch = products.find(p => p.toLowerCase().includes(searchInput.value.toLowerCase()));
+      redirectToProduct(firstMatch || searchInput.value);
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if(!searchInput.contains(e.target)) {
+      suggestions.style.display = 'none';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
